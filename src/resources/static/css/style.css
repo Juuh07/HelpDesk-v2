@@ -1,0 +1,9 @@
+body {
+    background-color: #f5f6f8;
+}
+
+.table {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
