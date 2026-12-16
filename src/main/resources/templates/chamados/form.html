@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abrir chamado | HelpDesk</title>
+
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+</head>
+
+<body>
+
+    <header>
+        <h1>HelpDesk</h1>
+        <a th:href="@{/usuario/dashboard}">Voltar ao painel</a>
+    </header>
+
+    <main>
+
+        <div class="form-heading">
+            <span>Central de atendimento</span>
+            <h2>Abrir novo chamado</h2>
+            <p>Conte para nós o que está acontecendo. Nossa equipe irá ajudar.</p>
+        </div>
+
+        <div class="form-container">
+
+            <h3 class="form-section-title">Informações do chamado</h3>
+
+            <form th:action="@{/chamados/salvar}"
+                  th:object="${chamado}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="campo completo">
+                    <label for="titulo">Título do chamado</label>
+                    <input type="text"
+                           id="titulo"
+                           th:field="*{titulo}"
+                           placeholder="Ex.: Computador não liga">
+
+                    <small th:if="${#fields.hasErrors('titulo')}"
+                           th:errors="*{titulo}"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" th:field="*{categoria}">
+                        <option value="">Selecione uma categoria</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Software">Software</option>
+                        <option value="Rede">Rede</option>
+                        <option value="Acesso">Acesso</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="prioridade">Prioridade</label>
+                    <select id="prioridade" th:field="*{prioridade}">
+                        <option value="">Selecione a prioridade</option>
+                        <option value="Baixa">Baixa</option>
+                        <option value="Média">Média</option>
+                        <option value="Alta">Alta</option>
+                    </select>
+                </div>
+
+                <div class="campo completo">
+                    <label for="descricao">Descrição do problema</label>
+                    <textarea id="descricao"
+                              th:field="*{descricao}"
+                              placeholder="Descreva o problema com o máximo de detalhes possível..."></textarea>
+
+                    <small th:if="${#fields.hasErrors('descricao')}"
+                           th:errors="*{descricao}"></small>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/usuario/dashboard}">Cancelar</a>
+                    <button type="submit">Enviar chamado</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

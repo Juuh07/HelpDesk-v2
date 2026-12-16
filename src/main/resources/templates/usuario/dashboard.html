@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <title>Dashboard | HelpDesk</title>
+</head>
+<body>
+
+    <header>
+        <h1>HelpDesk</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Olá, usuário!</h2>
+            <p>O que você precisa hoje?</p>
+        </section>
+
+        <section>
+            <h2>Abrir chamado</h2>
+            <a href="/chamados/novo">Novo chamado</a>
+        </section>
+
+        <section>
+            <h2>Meus chamados</h2>
+            <!-- Aqui vamos listar os chamados do usuário -->
+        </section>
+    </main>
+
+</body>
+</html>

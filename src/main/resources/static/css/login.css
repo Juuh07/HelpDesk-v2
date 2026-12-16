@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+
+    background: linear-gradient(135deg, #050505, #14251c, #111111);
+
+}
+
+
+main {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px 38px;
+
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 400;
+    color: #a5a5a5;
+    margin-bottom: 70px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+label {
+    font-size: 13px;
+    color: #d0d0d0;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 10px;
+
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #777777;
+}
+
+input:focus {
+    border-color: #36d982;
+    box-shadow: 0 0 0 3px rgba(54, 217, 130, 0.12);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #38e58a, #20b96b);
+    color: #06190e;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 8px 25px rgba(32, 217, 125, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 18px;
+    }
+
+    main {
+        padding: 35px 24px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        margin-bottom: 28px;
+    }
+}
+
+@media (max-width: 350px) {
+    main {
+        padding: 30px 18px;
+    }
+}
